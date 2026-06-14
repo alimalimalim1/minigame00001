@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-Game</title>
+</head>
+<style>
+body{
+    background: linear-gradient(#550000, #000000);
+    background-attachment: fixed;
+    padding: 50px;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+#gamezone{
+    border: 5px solid #ffff00;
+    border-radius: 20px;
+    background: linear-gradient(#ff0000, #990000);
+    height: 340px;
+    width: 640px;
+}
+
+.character{
+    background-color: orange;
+    border: 5px solid #ffff00;
+    border-radius: 10px;
+    width: 110px;
+    height: 120px;
+    padding: 10px;
+    margin: 10px;
+    float: left;
+    background-image: url(https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5f4927e3-e5c1-430f-9b6d-85e498f9c64b/deq5x4s-f76faafe-6c04-4670-8a62-4e3a63bfb92d.png/v1/fill/w_1280,h_1357/cube__geometry_dash____ssbu_render_by_josuecr4ft_deq5x4s-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTM1NyIsInBhdGgiOiIvZi81ZjQ5MjdlMy1lNWMxLTQzMGYtOWI2ZC04NWU0OThmOWM2NGIvZGVxNXg0cy1mNzZmYWFmZS02YzA0LTQ2NzAtOGE2Mi00ZTNhNjNiZmI5MmQucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.g_B6WVeZUANiyO7XzlvDJfE-kzKeUiLGhf3mKF3YpYg);
+    background-size: cover;
+    background-position: center;
+    transition: all 0.1s;
+}
+.character:hover{
+    transform: scale(1.1);
+}
+.character:active{
+    transform: scale(0.9);
+}
+.cursed-thorn{
+    background-image: url(https://art.pixilart.com/sr2022b6523beaws3.png);
+    background-size: cover;
+    background-position: center;
+}
+
+.visible{
+    display: block;
+}
+
+.hidden{
+    display: none;
+}
+
+.btn{
+    border: 5px solid #ffff00;
+    background-color: #ff0000;
+    text-align: center;
+    padding: 10px 50px;
+    font-size: 30px;
+    color: #ffff00;
+    margin-bottom: 30px;
+    border-radius: 10px;
+}
+
+.btn:hover{
+    background-color: rgb(21, 14, 82);
+}
+</style>
+<script>
+function startGame1(){
+    gameLoop1();
+}
+function startGame2(){
+    gameLoop2();
+}
+function startGame3(){
+    gameLoop3();
+}
+function startGame4(){
+    gameLoop4();
+}
+
+var count = 0; 
+var person = false;
+var score = 0;
+
+function gameLoop1(){
+    person = !person;
+    if (person == true){
+        var classToset = "character visible"
+    } 
+    else {
+        var classToset = "character hidden"
+    }
+
+    var gamezone = document.getElementById("gamezone");
+
+    for (i = 0; i < 8; i ++){
+        gamezone.children[i].className = classToset;
+        gamezone.children[i].innerHTML = "";
+        gamezone.children[i].onclick = function(){score -= 1}
+    }
+
+    var ran = Math.floor(Math.random() * 8) + 1
+
+    gamezone.children[ran-1].innerHTML = "";
+    gamezone.children[ran-1].className = classToset + " cursed-thorn";
+    gamezone.children[ran-1].onclick = function(){score += 1}
+
+    count += 1;
+    if (count < 12){
+        setTimeout(gameLoop1, person ? 1500 : 1500);
+    }
+    else{
+        alert("GAME OVER, score = " + score);
+    }
+    
+}
+function gameLoop2(){
+    person = !person;
+    if (person == true){
+        var classToset = "character visible"
+    } 
+    else {
+        var classToset = "character hidden"
+    }
+
+    var gamezone = document.getElementById("gamezone");
+
+    for (i = 0; i < 8; i ++){
+        gamezone.children[i].className = classToset;
+        gamezone.children[i].innerHTML = "";
+        gamezone.children[i].onclick = function(){score -= 1}
+    }
+
+    var ran = Math.floor(Math.random() * 8) + 1
+
+    gamezone.children[ran-1].innerHTML = "";
+    gamezone.children[ran-1].className = classToset + " cursed-thorn";
+    gamezone.children[ran-1].onclick = function(){score += 1}
+
+    count += 1;
+    if (count < 12){
+        setTimeout(gameLoop2, person ? 1000 : 500);
+    }
+    else{
+        alert("GAME OVER, score = " + score);
+    }
+    
+}
+function gameLoop3(){
+    person = !person;
+    if (person == true){
+        var classToset = "character visible"
+    } 
+    else {
+        var classToset = "character hidden"
+    }
+
+    var gamezone = document.getElementById("gamezone");
+
+    for (i = 0; i < 8; i ++){
+        gamezone.children[i].className = classToset;
+        gamezone.children[i].innerHTML = "";
+        gamezone.children[i].onclick = function(){score -= 1}
+    }
+
+    var ran = Math.floor(Math.random() * 8) + 1
+
+    gamezone.children[ran-1].innerHTML = "";
+    gamezone.children[ran-1].className = classToset + " cursed-thorn";
+    gamezone.children[ran-1].onclick = function(){score += 1}
+
+    count += 1;
+    if (count < 12){
+        setTimeout(gameLoop3, person ? 500 : 500);
+    }
+    else{
+        alert("GAME OVER, score = " + score);
+    }
+    
+}
+function gameLoop4(){
+    person = !person;
+    if (person == true){
+        var classToset = "character visible"
+    } 
+    else {
+        var classToset = "character hidden"
+    }
+
+    var gamezone = document.getElementById("gamezone");
+
+    for (i = 0; i < 8; i ++){
+        gamezone.children[i].className = classToset;
+        gamezone.children[i].innerHTML = "";
+        gamezone.children[i].onclick = function(){score -= 1}
+    }
+
+    var ran = Math.floor(Math.random() * 8) + 1
+
+    gamezone.children[ran-1].innerHTML = "";
+    gamezone.children[ran-1].className = classToset + " cursed-thorn";
+    gamezone.children[ran-1].onclick = function(){score += 1}
+
+    count += 1;
+    if (count < 12){
+        setTimeout(gameLoop4, person ? 400 : 100);
+    }
+    else{
+        alert("GAME OVER, score = " + score);
+    }
+    
+}
+</script>
+<body>
+<div>
+    <input class="btn" type="button" value="easy" onclick="startGame1();">
+    <input class="btn" type="button" value="normal" onclick="startGame2();">
+    <input class="btn" type="button" value="hard" onclick="startGame3();">
+    <input class="btn" type="button" value="impossible" onclick="startGame4();">
+    <div id="gamezone">
+        <div class="character"></div>
+        <div class="character"></div>
+        <div class="character"></div>
+        <div class="character"></div>
+        <div class="character"></div>
+        <div class="character"></div>
+        <div class="character"></div>
+        <div class="character"></div>
+    </div>
+
+</div>
+
+</body>
+</html>
